@@ -1,0 +1,32 @@
+pii_columns:
+  - email
+  - phone_number
+  - ssn
+  - ip_address
+  - date_of_birth
+
+pii_handling:
+  - "PII columns must be masked or hashed in downstream models"
+  - "Unmasked PII requires restricted schema access"
+
+naming_conventions:
+  sql:
+    - "Use snake_case for column names"
+    - "Use uppercase SQL keywords"
+  dbt:
+    - "Staging models must be prefixed with stg_"
+    - "Fact models must be prefixed with fct_"
+    - "Dimension models must be prefixed with dim_"
+  python:
+    - "Use snake_case for functions and variables"
+    - "Add docstrings to public functions"
+
+business_metrics:
+  active_user: "Logged in within the last 30 days"
+  revenue: "Net revenue after refunds"
+  churn: "Customer inactive for 60+ days"
+
+security_rules:
+  - "Do not hardcode secrets or API keys"
+  - "Production-critical schemas require extra review"
+  - "Financial tables require additional sign-off"
